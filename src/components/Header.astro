@@ -1,0 +1,273 @@
+---
+import { site, navItems } from "../data/site";
+import { getLangFromUrl, useTranslations, localizePath } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const homeHref = localizePath("/", lang);
+
+const pathname = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === "/" ? pathname === href : pathname.startsWith(href);
+
+// Enlaces de navegación ya localizados (label + ruta según idioma).
+const links = navItems.map((item) => ({
+  href: localizePath(item.href, lang),
+  label: t(item.key),
+}));
+---
+
+<header class="sticky top-0 z-50 border-b border-forest-100 bg-white/90 backdrop-blur dark:border-forest-800 dark:bg-forest-900/85">
+  <div class="container-rcl flex h-16 items-center justify-between gap-4">
+    <a href={homeHref} class="flex items-center gap-2.5" aria-label={site.name}>
+      <!-- Símbolo: verde para fondo claro, blanco para fondo oscuro -->
+      <img
+        src="/logo_simbolo_claro.png"
+        alt=""
+        class="h-10 w-auto dark:hidden"
+        width="264"
+        height="478"
+      />
+      <img
+        src="/logo_simbolo_oscuro.png"
+        alt=""
+        class="hidden h-10 w-auto dark:block"
+        width="264"
+        height="478"
+      />
+      <span class="font-display whitespace-nowrap text-base font-semibold uppercase leading-none tracking-[0.14em] text-forest-500 dark:text-white sm:text-xl sm:tracking-[0.22em]">
+        Rural Code Labs
+      </span>
+    </a>
+
+    <div class="flex items-center gap-1">
+      <!-- Navegación (desktop) -->
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Principal">
+        {
+          links.map((link) => (
+            <a
+              href={link.href}
+              class:list={[
+                "rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                isActive(link.href)
+                  ? "text-forest-500 dark:text-wheat-300"
+                  : "text-muted hover:text-forest-500 dark:text-forest-200 dark:hover:text-white",
+              ]}
+              aria-current={isActive(link.href) ? "page" : undefined}
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <!-- Botón menú (móvil) -->
+      <button
+        id="menu-toggle"
+        class="mr-12 inline-flex items-center justify-center rounded-md p-2 text-forest-500 dark:text-forest-100 md:mr-0 md:hidden"
+        aria-label={t("header.openMenu")}
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="18" x2="20" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menú móvil -->
+  <nav id="mobile-menu" class="hidden border-t border-forest-100 bg-white md:hidden dark:border-forest-800 dark:bg-forest-900" aria-label="Móvil">
+    <div class="container-rcl flex flex-col py-2">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              "rounded-md px-3 py-2.5 text-sm font-medium",
+              isActive(link.href)
+                ? "text-forest-500 dark:text-wheat-300"
+                : "text-muted hover:text-forest-500 dark:text-forest-200 dark:hover:text-white",
+            ]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+  </nav>
+</header>
+
+<!-- Esquina de página doblada: cambia entre modo claro y oscuro -->
+<button
+  id="theme-toggle"
+  class="theme-curl"
+  aria-label={t("header.themeToggle")}
+  title={t("header.themeToggle")}
+>
+  <span class="theme-curl__under"></span>
+  <!-- Luna (en claro → al pulsar pasa a oscuro) -->
+  <svg class="theme-curl__icon dark:hidden" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+  </svg>
+  <!-- Sol (en oscuro → al pulsar pasa a claro) -->
+  <svg class="theme-curl__icon hidden dark:block" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="4" /><path d="M12 3v1.5M12 19.5V21M4.9 4.9l1.1 1.1M18 18l1.1 1.1M3 12h1.5M19.5 12H21M4.9 19.1 6 18M18 6l1.1-1.1" />
+  </svg>
+</button>
+
+<style>
+  /* La esquina doblada vive fija en la esquina superior derecha de la ventana.
+     Solo el triángulo superior-derecho es visible y "clicable" (clip-path). */
+  .theme-curl {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 60;
+    /* Más pequeña en móvil para no pisar la hamburguesa; sin crecer al tocar. */
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    /* Recorta también el área clicable al triángulo (deja libre el resto). */
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+    transform-origin: top right;
+    transition: width 0.22s ease, height 0.22s ease;
+  }
+  /* En pantallas grandes: algo mayor y se "despega" al pasar el ratón. */
+  @media (min-width: 768px) {
+    .theme-curl {
+      width: 62px;
+      height: 62px;
+    }
+    .theme-curl:hover,
+    .theme-curl:focus-visible {
+      width: 82px;
+      height: 82px;
+      outline: none;
+    }
+  }
+  .theme-curl:focus-visible {
+    outline: none;
+  }
+
+  /* Cara interior de la página que se levanta: muestra el tema contrario. */
+  .theme-curl__under {
+    position: absolute;
+    inset: 0;
+    transform-origin: top right;
+    /* En claro se revela oscuro; degradado: claro en la punta, oscuro en el pliegue. */
+    background: linear-gradient(225deg, #14563a 0%, #0b3d28 45%, #041a11 100%);
+    /* Sombra del doblez a lo largo de la diagonal + brillo del borde del papel. */
+    box-shadow:
+      inset -14px 14px 18px -12px rgba(0, 0, 0, 0.55),
+      inset -1px 1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  /* Animación de "pasar página": el pliegue se abre (crece desde la esquina) y vuelve
+     a cerrarse. Se escala el propio botón para que el triángulo recortado crezca. */
+  @keyframes curl-turn {
+    0% {
+      transform: scale(1);
+    }
+    42% {
+      transform: scale(2.3);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  /* El icono contrarresta el escalado del botón (para no agigantarse) y se desvanece. */
+  @keyframes curl-turn-icon {
+    0% {
+      transform: scale(1) rotate(0);
+      opacity: 1;
+    }
+    42% {
+      transform: scale(0.43) rotate(-30deg);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1) rotate(0);
+      opacity: 1;
+    }
+  }
+  .theme-curl.turning {
+    animation: curl-turn 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .theme-curl.turning .theme-curl__icon {
+    animation: curl-turn-icon 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .theme-curl.turning .theme-curl__under,
+    .theme-curl.turning .theme-curl__icon {
+      animation: none;
+    }
+  }
+  :global(.dark) .theme-curl__under {
+    /* En oscuro se revela claro */
+    background: linear-gradient(225deg, #ffffff 0%, #f2f6f3 45%, #dfeae3 100%);
+    box-shadow:
+      inset -14px 14px 18px -12px rgba(0, 0, 0, 0.32),
+      inset -1px 1px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  /* Icono pequeño (sol/luna) apoyado en el pliegue, cerca de la esquina. */
+  .theme-curl__icon {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    color: #dba82b; /* dorado sobre el fondo verde oscuro */
+  }
+  :global(.dark) .theme-curl__icon {
+    color: #b78a22; /* dorado más oscuro sobre el fondo claro */
+  }
+</style>
+
+<script>
+  // Menú móvil
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  toggle?.addEventListener("click", () => {
+    const open = menu?.classList.toggle("hidden") === false;
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+
+  // Cambio de tema claro/oscuro con animación de "pasar página".
+  const themeBtn = document.getElementById("theme-toggle");
+
+  const applyTheme = (dark: boolean) => {
+    document.documentElement.classList.toggle("dark", dark);
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch (e) {}
+  };
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  let turning = false;
+  themeBtn?.addEventListener("click", () => {
+    const goDark = !document.documentElement.classList.contains("dark");
+
+    // Sin animación (o si se pulsa muy rápido): cambio directo.
+    if (reduceMotion || turning) {
+      applyTheme(goDark);
+      return;
+    }
+
+    turning = true;
+    themeBtn.classList.add("turning");
+    // A mitad del "pasado de página" (pico del pliegue) se cambia el tema,
+    // de modo que el pliegue se cierra ya mostrando el color nuevo.
+    window.setTimeout(() => applyTheme(goDark), 240);
+    window.setTimeout(() => {
+      themeBtn.classList.remove("turning");
+      turning = false;
+    }, 620);
+  });
+</script>

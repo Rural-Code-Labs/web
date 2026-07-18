@@ -1,0 +1,132 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getServices } from "../data/services";
+import { getProjects } from "../data/projects";
+import { getLangFromUrl, useTranslations, localizePath } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const services = getServices(lang);
+const projects = getProjects(lang);
+
+const hrefContacto = localizePath("/contacto", lang);
+const hrefProyectos = localizePath("/proyectos", lang);
+const hrefServicios = localizePath("/servicios", lang);
+
+const iconPaths: Record<string, string> = {
+  code: "M8 6l-6 6 6 6M16 6l6 6-6 6",
+  flask: "M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9",
+  server: "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01",
+  layout: "M3 4h18v16H3zM3 9h18M9 9v11",
+};
+---
+
+<Layout>
+  <!-- HERO -->
+  <section class="relative overflow-hidden bg-forest-500 text-white">
+    <!-- Fondo: ilustración del pueblo -->
+    <img
+      src="/hero-pueblo.png"
+      alt={t("home.hero.imageAlt")}
+      class="absolute inset-0 h-full w-full object-cover"
+      width="1024"
+      height="559"
+    />
+    <!-- Capa oscura: más densa tras el texto (izquierda), transparente a la derecha
+         para que se siga viendo la ilustración. -->
+    <div class="absolute inset-0 bg-gradient-to-r from-forest-950/95 from-10% via-forest-950/75 to-forest-950/20"></div>
+
+    <!-- Contenido -->
+    <div class="container-rcl relative z-10 py-24 md:py-36">
+      <div class="max-w-xl">
+        <h1 class="font-[var(--font-display)] text-4xl font-extrabold leading-tight drop-shadow-sm sm:text-5xl">
+          {t("home.hero.title1")}<br />
+          <span class="text-wheat-400">{t("home.hero.title2")}</span>
+        </h1>
+        <p class="mt-5 max-w-md text-lg text-forest-50">
+          {t("home.hero.text")}
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={hrefContacto} class="rounded-full bg-wheat-400 px-6 py-3 font-semibold text-forest-700 shadow-lg transition-colors hover:bg-wheat-300">
+            {t("home.hero.cta1")}
+          </a>
+          <a href={hrefProyectos} class="rounded-full border border-white/30 bg-forest-950/20 px-6 py-3 font-semibold text-white backdrop-blur-sm transition-colors hover:bg-forest-950/40">
+            {t("home.hero.cta2")}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="container-rcl py-20">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-3xl font-bold text-forest-500 dark:text-forest-50">{t("home.services.title")}</h2>
+      <p class="mt-3 text-muted dark:text-forest-200">{t("home.services.subtitle")}</p>
+    </div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        services.map((service) => (
+          <div class="group rounded-2xl border border-forest-100 bg-white p-6 transition-shadow hover:shadow-lg dark:border-forest-700 dark:bg-forest-800">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-forest-50 text-forest-500 transition-colors group-hover:bg-forest-500 group-hover:text-white dark:bg-forest-700 dark:text-wheat-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d={iconPaths[service.icon]} />
+              </svg>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold text-forest-500 dark:text-forest-50">{service.title}</h3>
+            <p class="mt-2 text-sm text-muted dark:text-forest-200">{service.description}</p>
+          </div>
+        ))
+      }
+    </div>
+    <div class="mt-10 text-center">
+      <a href={hrefServicios} class="font-semibold text-forest-500 underline-offset-4 hover:underline dark:text-wheat-300">
+        {t("home.services.all")}
+      </a>
+    </div>
+  </section>
+
+  <!-- PROYECTOS DESTACADOS -->
+  <section class="bg-forest-50/60 py-20 dark:bg-forest-800/40">
+    <div class="container-rcl">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="text-3xl font-bold text-forest-500 dark:text-forest-50">{t("home.projects.title")}</h2>
+        <p class="mt-3 text-muted dark:text-forest-200">{t("home.projects.subtitle")}</p>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        {
+          projects.map((project) => (
+            <article class="rounded-2xl border border-forest-100 bg-white p-6 dark:border-forest-700 dark:bg-forest-800">
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="text-lg font-semibold text-forest-500 dark:text-forest-50">{project.name}</h3>
+                <span class="rounded-full bg-wheat-50 px-2.5 py-1 text-xs font-medium text-wheat-600 dark:bg-wheat-400/15 dark:text-wheat-300">
+                  {t(project.status)}
+                </span>
+              </div>
+              <p class="mt-1 text-sm font-medium text-muted dark:text-forest-200">{project.tagline}</p>
+              <p class="mt-3 text-sm text-muted dark:text-forest-200">{project.description}</p>
+            </article>
+          ))
+        }
+      </div>
+      <div class="mt-10 text-center">
+        <a href={hrefProyectos} class="font-semibold text-forest-500 underline-offset-4 hover:underline dark:text-wheat-300">
+          {t("home.projects.all")}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="container-rcl py-20">
+    <div class="rounded-3xl bg-forest-500 px-8 py-14 text-center text-white">
+      <h2 class="text-3xl font-bold">{t("home.cta.title")}</h2>
+      <p class="mx-auto mt-3 max-w-xl text-forest-100">
+        {t("home.cta.text")}
+      </p>
+      <a href={hrefContacto} class="mt-8 inline-flex rounded-full bg-wheat-400 px-6 py-3 font-semibold text-forest-700 transition-colors hover:bg-wheat-300">
+        {t("home.cta.button")}
+      </a>
+    </div>
+  </section>
+</Layout>

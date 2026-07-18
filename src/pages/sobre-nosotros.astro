@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { getLangFromUrl, useTranslations, localizePath } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const hrefContacto = localizePath("/contacto", lang);
+---
+
+<Layout title={t("about.title")} description={t("about.subtitle")}>
+  <PageHeader title={t("about.title")} subtitle={t("about.subtitle")} />
+
+  <section class="container-rcl py-16">
+    <div class="prose-rcl mx-auto max-w-2xl space-y-6 text-lg text-muted dark:text-forest-200">
+      <p>
+        <Fragment set:html={t("about.p1")} />
+      </p>
+      <p>{t("about.p2")}</p>
+      <p>{t("about.p3")}</p>
+    </div>
+
+    <div class="mx-auto mt-14 max-w-2xl rounded-2xl bg-forest-50/70 p-8 text-center dark:bg-forest-800/40">
+      <p class="text-muted dark:text-forest-200">
+        {t("about.cta.text")}
+        <a href={hrefContacto} class="font-semibold text-forest-500 underline-offset-4 hover:underline dark:text-wheat-300">{t("about.cta.link")}</a>.
+      </p>
+    </div>
+  </section>
+</Layout>

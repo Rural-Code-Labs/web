@@ -1,0 +1,60 @@
+---
+import { site, navItems } from "../data/site";
+import { getLangFromUrl, useTranslations, localizePath } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+
+const links = navItems.map((item) => ({
+  href: localizePath(item.href, lang),
+  label: t(item.key),
+}));
+---
+
+<footer class="mt-24 bg-forest-500 text-forest-50 dark:border-t dark:border-forest-800 dark:bg-forest-950">
+  <div class="container-rcl grid gap-10 py-14 md:grid-cols-3">
+    <div>
+      <div class="flex items-center gap-2.5">
+        <img src="/logo_simbolo_oscuro.png" alt="" class="h-11 w-auto" width="264" height="478" />
+        <span class="font-display text-xl font-bold uppercase tracking-wide text-white">
+          Rural Code Labs
+        </span>
+      </div>
+      <p class="mt-4 max-w-xs text-sm text-forest-100">{t("site.slogan")}</p>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-wheat-400">{t("footer.nav")}</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} class="text-forest-100 transition-colors hover:text-white">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-wheat-400">{t("footer.contact")}</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li>
+          <a href={`mailto:${site.email}`} class="text-forest-100 transition-colors hover:text-white">
+            {site.email}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-forest-600 dark:border-forest-800">
+    <div class="container-rcl flex flex-col items-center justify-between gap-2 py-6 text-xs text-forest-100 sm:flex-row">
+      <p>&copy; {year} {site.name}. {t("footer.rights")}</p>
+      <p>{t("site.slogan")}</p>
+    </div>
+  </div>
+</footer>

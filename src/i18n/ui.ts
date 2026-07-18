@@ -1,0 +1,211 @@
+// Diccionario de traducciones de la interfaz.
+// Idioma activo: castellano (es). Inglés (en) preparado para activar.
+// Añadir un idioma nuevo = añadir su clave aquí con las mismas claves de texto.
+
+export const languages = {
+  es: "Español",
+  en: "English",
+} as const;
+
+export const defaultLang: Lang = "es";
+export type Lang = keyof typeof ui;
+
+export const ui = {
+  es: {
+    // Marca / global
+    "site.slogan": "Desarrollo Digital y Laboratorio de Ideas",
+    "site.description":
+      "Rural Code Labs — Desarrollo digital y laboratorio de ideas. Creamos software, damos vida a proyectos y hacemos crecer ideas desde el mundo rural.",
+
+    // Navegación
+    "nav.home": "Inicio",
+    "nav.services": "Servicios",
+    "nav.projects": "Proyectos",
+    "nav.about": "Sobre nosotros",
+    "nav.contact": "Contacto",
+
+    // Header
+    "header.themeToggle": "Cambiar entre modo claro y oscuro",
+    "header.openMenu": "Abrir menú",
+
+    // Widget flotante de contacto
+    "widget.open": "Contacta con nosotros",
+    "widget.close": "Cerrar",
+    "widget.intro": "¿Tienes una idea o una pregunta? Escríbenos y te respondemos pronto.",
+
+    // Footer
+    "footer.nav": "Navegación",
+    "footer.contact": "Contacto",
+    "footer.rights": "Todos los derechos reservados.",
+
+    // Estados de proyecto
+    "status.developing": "En desarrollo",
+    "status.idea": "En idea",
+    "status.active": "Activo",
+
+    // Home
+    "home.hero.title1": "Desarrollo Digital y",
+    "home.hero.title2": "Laboratorio de Ideas",
+    "home.hero.text":
+      "Creamos software, damos vida a proyectos y hacemos crecer ideas. Tecnología con raíces, pensada para llegar lejos.",
+    "home.hero.cta1": "Cuéntanos tu idea",
+    "home.hero.cta2": "Ver proyectos",
+    "home.hero.imageAlt":
+      "Ilustración de un pueblo con su plaza, mercado e iglesia, donde la tecnología conecta a la gente: una persona trabaja con un portátil mientras el internet llega por el aire.",
+    "home.services.title": "Qué hacemos",
+    "home.services.subtitle":
+      "Del código a la cosecha: acompañamos tu proyecto en cada etapa.",
+    "home.services.all": "Ver todos los servicios →",
+    "home.projects.title": "Proyectos en marcha",
+    "home.projects.subtitle":
+      "Ideas que ya están tomando forma en el laboratorio.",
+    "home.projects.all": "Todos los proyectos →",
+    "home.cta.title": "¿Tienes una idea entre manos?",
+    "home.cta.text":
+      "En Rural Code Labs la convertimos en algo real. Escríbenos y empezamos.",
+    "home.cta.button": "Hablemos",
+
+    // Página Servicios
+    "services.title": "Servicios",
+    "services.subtitle":
+      "Acompañamos tu proyecto desde la idea hasta que está en línea funcionando.",
+    "services.cta.text": "¿No ves lo que buscas? Cada proyecto es distinto.",
+    "services.cta.link": "Cuéntanoslo",
+
+    // Página Proyectos
+    "projects.title": "Proyectos",
+    "projects.subtitle":
+      "Ideas que ya están tomando forma en el laboratorio. Iremos añadiendo aquí lo que vamos construyendo.",
+    "projects.viewProject": "Ver proyecto →",
+
+    // Página Sobre nosotros
+    "about.title": "Sobre nosotros",
+    "about.subtitle": "Tecnología con raíces.",
+    "about.p1":
+      '<strong class="text-forest-500 dark:text-forest-50">Rural Code Labs</strong> nace de la idea de que el buen desarrollo digital no entiende de distancias. Somos un laboratorio donde las ideas se convierten en software, prototipos y proyectos reales.',
+    "about.p2":
+      "Nuestro símbolo lo dice todo: una probeta y una espiga. La ciencia y el campo, la tecnología y las raíces. Combinamos rigor técnico con cercanía para construir cosas útiles, cuidadas y que perduran.",
+    "about.p3":
+      "Esta web es solo el punto de partida. Aquí iremos mostrando en qué trabajamos, las ideas que incubamos y, más adelante, un blog y nuestro propio servicio de hosting.",
+    "about.cta.text": "¿Quieres saber más o colaborar?",
+    "about.cta.link": "Escríbenos",
+
+    // Página Contacto
+    "contact.title": "Contacto",
+    "contact.subtitle":
+      "¿Tienes una idea o un proyecto? Cuéntanoslo y te respondemos lo antes posible.",
+    "contact.heading": "Hablemos",
+    "contact.intro":
+      "Escríbenos contándonos qué tienes en mente. No hace falta que esté todo definido: precisamente para eso está el laboratorio de ideas.",
+    "contact.emailLabel": "Email:",
+    "contact.form.name": "Nombre",
+    "contact.form.email": "Email",
+    "contact.form.message": "Mensaje",
+    "contact.form.hpLabel": "No rellenar",
+    "contact.form.submit": "Enviar mensaje",
+    "contact.form.sending": "Enviando…",
+    "contact.form.success":
+      "¡Mensaje enviado! Te responderemos lo antes posible.",
+    "contact.form.error":
+      "No se pudo enviar. Inténtalo de nuevo o escríbenos por email.",
+  },
+
+  en: {
+    // Brand / global
+    "site.slogan": "Digital Development and Idea Lab",
+    "site.description":
+      "Rural Code Labs — Digital development and idea lab. We build software, bring projects to life and help ideas grow from the countryside.",
+
+    // Navigation
+    "nav.home": "Home",
+    "nav.services": "Services",
+    "nav.projects": "Projects",
+    "nav.about": "About",
+    "nav.contact": "Contact",
+
+    // Header
+    "header.themeToggle": "Switch between light and dark mode",
+    "header.openMenu": "Open menu",
+
+    // Floating contact widget
+    "widget.open": "Contact us",
+    "widget.close": "Close",
+    "widget.intro": "Got an idea or a question? Write to us and we'll reply soon.",
+
+    // Footer
+    "footer.nav": "Navigation",
+    "footer.contact": "Contact",
+    "footer.rights": "All rights reserved.",
+
+    // Project statuses
+    "status.developing": "In development",
+    "status.idea": "Concept",
+    "status.active": "Active",
+
+    // Home
+    "home.hero.title1": "Digital Development and",
+    "home.hero.title2": "Idea Lab",
+    "home.hero.text":
+      "We build software, bring projects to life and help ideas grow. Technology with roots, made to reach far.",
+    "home.hero.cta1": "Tell us your idea",
+    "home.hero.cta2": "See projects",
+    "home.hero.imageAlt":
+      "Illustration of a village with its square, market and church, where technology connects people: someone works on a laptop while the internet arrives through the air.",
+    "home.services.title": "What we do",
+    "home.services.subtitle":
+      "From code to harvest: we support your project at every stage.",
+    "home.services.all": "See all services →",
+    "home.projects.title": "Projects in progress",
+    "home.projects.subtitle": "Ideas already taking shape in the lab.",
+    "home.projects.all": "All projects →",
+    "home.cta.title": "Got an idea in mind?",
+    "home.cta.text":
+      "At Rural Code Labs we turn it into something real. Get in touch and we'll get started.",
+    "home.cta.button": "Let's talk",
+
+    // Services page
+    "services.title": "Services",
+    "services.subtitle":
+      "We support your project from the idea all the way to running online.",
+    "services.cta.text": "Don't see what you need? Every project is different.",
+    "services.cta.link": "Tell us about it",
+
+    // Projects page
+    "projects.title": "Projects",
+    "projects.subtitle":
+      "Ideas already taking shape in the lab. We'll keep adding what we build here.",
+    "projects.viewProject": "View project →",
+
+    // About page
+    "about.title": "About",
+    "about.subtitle": "Technology with roots.",
+    "about.p1":
+      '<strong class="text-forest-500 dark:text-forest-50">Rural Code Labs</strong> was born from the idea that good digital development knows no distances. We are a lab where ideas become software, prototypes and real projects.',
+    "about.p2":
+      "Our symbol says it all: a flask and an ear of wheat. Science and the countryside, technology and roots. We combine technical rigour with a personal touch to build things that are useful, cared for and built to last.",
+    "about.p3":
+      "This website is just the starting point. Here we'll be showing what we work on, the ideas we're incubating and, later on, a blog and our own hosting service.",
+    "about.cta.text": "Want to know more or collaborate?",
+    "about.cta.link": "Write to us",
+
+    // Contact page
+    "contact.title": "Contact",
+    "contact.subtitle":
+      "Have an idea or a project? Tell us about it and we'll get back to you as soon as possible.",
+    "contact.heading": "Let's talk",
+    "contact.intro":
+      "Write to us and tell us what you have in mind. It doesn't have to be all figured out — that's exactly what the idea lab is for.",
+    "contact.emailLabel": "Email:",
+    "contact.form.name": "Name",
+    "contact.form.email": "Email",
+    "contact.form.message": "Message",
+    "contact.form.hpLabel": "Do not fill in",
+    "contact.form.submit": "Send message",
+    "contact.form.sending": "Sending…",
+    "contact.form.success": "Message sent! We'll get back to you as soon as possible.",
+    "contact.form.error":
+      "Couldn't send it. Please try again or email us directly.",
+  },
+} as const;
+
+export type UIKey = keyof (typeof ui)["es"];
