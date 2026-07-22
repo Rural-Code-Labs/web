@@ -11,7 +11,12 @@ const hrefContacto = localizePath("/contacto", lang);
 ---
 
 <Layout title={t("services.title")} description={t("services.subtitle")}>
-  <PageHeader title={t("services.title")} subtitle={t("services.subtitle")} />
+  <PageHeader
+    title={t("services.title")}
+    subtitle={t("services.subtitle")}
+    image="/header-servicios.png"
+    imageAlt={t("services.imageAlt")}
+  />
 
   <section class="container-rcl py-16">
     <div class="grid gap-6 md:grid-cols-2">

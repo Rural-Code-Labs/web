@@ -32,6 +32,8 @@ export const ui = {
     "widget.open": "Contacta con nosotros",
     "widget.close": "Cerrar",
     "widget.intro": "¿Tienes una idea o una pregunta? Escríbenos y te respondemos pronto.",
+    "widget.whatsapp": "Escríbenos por WhatsApp",
+    "widget.or": "o",
 
     // Footer
     "footer.nav": "Navegación",
@@ -47,7 +49,7 @@ export const ui = {
     "home.hero.title1": "Desarrollo Digital y",
     "home.hero.title2": "Laboratorio de Ideas",
     "home.hero.text":
-      "Creamos software, damos vida a proyectos y hacemos crecer ideas. Tecnología con raíces, pensada para llegar lejos.",
+      "Creamos software, damos vida a proyectos y hacemos crecer ideas. Tecnología cercana que llega lejos.",
     "home.hero.cta1": "Cuéntanos tu idea",
     "home.hero.cta2": "Ver proyectos",
     "home.hero.imageAlt":
@@ -71,16 +73,22 @@ export const ui = {
       "Acompañamos tu proyecto desde la idea hasta que está en línea funcionando.",
     "services.cta.text": "¿No ves lo que buscas? Cada proyecto es distinto.",
     "services.cta.link": "Cuéntanoslo",
+    "services.imageAlt":
+      "Ilustración de un taller rural con mesas de madera, portátiles y un monitor mostrando código y mapas, un rack de servidores con luces verdes y una ventana con vistas a campos de trigo al atardecer.",
 
     // Página Proyectos
     "projects.title": "Proyectos",
     "projects.subtitle":
       "Ideas que ya están tomando forma en el laboratorio. Iremos añadiendo aquí lo que vamos construyendo.",
     "projects.viewProject": "Ver proyecto →",
+    "projects.imageAlt":
+      "Ilustración de un banco de laboratorio junto a una ventana con vistas a campos de trigo al atardecer: matraces y probetas de los que brotan espigas y plantas, un móvil y prototipos con circuitos, y bocetos de proyectos clavados en la pared.",
 
     // Página Sobre nosotros
     "about.title": "Sobre nosotros",
     "about.subtitle": "Tecnología con raíces.",
+    "about.imageAlt":
+      "Ilustración de un escritorio rústico de madera junto a una ventana con vistas a campos de trigo al atardecer; sobre la mesa un portátil, plantas, una probeta con una espiga y estanterías con libros y matraces.",
     "about.p1":
       '<strong class="text-forest-500 dark:text-forest-50">Rural Code Labs</strong> nace de la idea de que el buen desarrollo digital no entiende de distancias. Somos un laboratorio donde las ideas se convierten en software, prototipos y proyectos reales.',
     "about.p2":
@@ -94,10 +102,13 @@ export const ui = {
     "contact.title": "Contacto",
     "contact.subtitle":
       "¿Tienes una idea o un proyecto? Cuéntanoslo y te respondemos lo antes posible.",
+    "contact.imageAlt":
+      "Ilustración de dos personas conversando en una mesa de madera junto a una ventana con vistas a campos de trigo al atardecer, con un cuaderno, dos tazas de café y una espiga en un jarrón.",
     "contact.heading": "Hablemos",
     "contact.intro":
       "Escríbenos contándonos qué tienes en mente. No hace falta que esté todo definido: precisamente para eso está el laboratorio de ideas.",
     "contact.emailLabel": "Email:",
+    "contact.whatsappLabel": "WhatsApp:",
     "contact.form.name": "Nombre",
     "contact.form.email": "Email",
     "contact.form.message": "Mensaje",
@@ -131,6 +142,8 @@ export const ui = {
     "widget.open": "Contact us",
     "widget.close": "Close",
     "widget.intro": "Got an idea or a question? Write to us and we'll reply soon.",
+    "widget.whatsapp": "Message us on WhatsApp",
+    "widget.or": "or",
 
     // Footer
     "footer.nav": "Navigation",
@@ -146,7 +159,7 @@ export const ui = {
     "home.hero.title1": "Digital Development and",
     "home.hero.title2": "Idea Lab",
     "home.hero.text":
-      "We build software, bring projects to life and help ideas grow. Technology with roots, made to reach far.",
+      "We build software, bring projects to life and help ideas grow. Technology that stays close and reaches far.",
     "home.hero.cta1": "Tell us your idea",
     "home.hero.cta2": "See projects",
     "home.hero.imageAlt":
@@ -169,16 +182,22 @@ export const ui = {
       "We support your project from the idea all the way to running online.",
     "services.cta.text": "Don't see what you need? Every project is different.",
     "services.cta.link": "Tell us about it",
+    "services.imageAlt":
+      "Illustration of a rural workshop with wooden desks, laptops and a monitor showing code and maps, a server rack with green lights and a window overlooking wheat fields at sunset.",
 
     // Projects page
     "projects.title": "Projects",
     "projects.subtitle":
       "Ideas already taking shape in the lab. We'll keep adding what we build here.",
     "projects.viewProject": "View project →",
+    "projects.imageAlt":
+      "Illustration of a lab bench by a window overlooking wheat fields at sunset: flasks and test tubes sprouting wheat ears and plants, a phone and circuit prototypes, and project sketches pinned on the wall.",
 
     // About page
     "about.title": "About",
     "about.subtitle": "Technology with roots.",
+    "about.imageAlt":
+      "Illustration of a rustic wooden desk by a window overlooking wheat fields at sunset; on the table a laptop, plants, a flask with an ear of wheat, and shelves with books and lab flasks.",
     "about.p1":
       '<strong class="text-forest-500 dark:text-forest-50">Rural Code Labs</strong> was born from the idea that good digital development knows no distances. We are a lab where ideas become software, prototypes and real projects.',
     "about.p2":
@@ -192,10 +211,13 @@ export const ui = {
     "contact.title": "Contact",
     "contact.subtitle":
       "Have an idea or a project? Tell us about it and we'll get back to you as soon as possible.",
+    "contact.imageAlt":
+      "Illustration of two people talking at a wooden table by a window overlooking wheat fields at sunset, with a notebook, two cups of coffee and an ear of wheat in a vase.",
     "contact.heading": "Let's talk",
     "contact.intro":
       "Write to us and tell us what you have in mind. It doesn't have to be all figured out — that's exactly what the idea lab is for.",
     "contact.emailLabel": "Email:",
+    "contact.whatsappLabel": "WhatsApp:",
     "contact.form.name": "Name",
     "contact.form.email": "Email",
     "contact.form.message": "Message",

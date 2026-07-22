@@ -54,6 +54,11 @@ Propuesta inicial (por confirmar):
   - **Recepción:** **Forward Email** → redirige `info@ruralcodelabs.com` al Gmail personal.
   - **Envío (formulario):** **Resend** (API de correo transaccional), llamada desde la
     ruta de API de Astro (`/api/contacto`).
+- **WhatsApp:** número **694 27 36 53** (España, `+34`) como vía de contacto directo.
+  Centralizado en `src/data/site.ts` (`whatsapp` sin signos para `wa.me`, `whatsappDisplay`
+  legible y helper `whatsappUrl`). Aparece en la página de Contacto (junto al email) y como
+  botón verde en el widget flotante. Textos i18n: `contact.whatsappLabel`, `widget.whatsapp`,
+  `widget.or`.
 - **Idiomas:** **castellano** (base, único publicado por ahora) con la web **preparada
   para inglés** (i18n). Ver sección _Internacionalización (i18n)_ más abajo.
 
@@ -150,7 +155,7 @@ rural-code-labs-web/
     ├── components/
     │   ├── Header.astro     # cabecera + menú responsive + tema
     │   ├── Footer.astro
-    │   ├── PageHeader.astro  # cabecera de páginas internas
+    │   ├── PageHeader.astro  # cabecera de páginas internas (fondo con imagen opcional)
     │   └── ContactWidget.astro # botón flotante + panel de contacto (tipo chat)
     └── pages/
         ├── index.astro          # Inicio (hero, servicios, proyectos, CTA)
@@ -218,6 +223,8 @@ con **Resend**. Requiere definir las variables de entorno (ver `.env.example`):
 derecha (tipo chatbot) que abre un panel con el formulario. Se muestra en todas las
 páginas **excepto en Contacto** (condición en `Layout.astro`). Reutiliza el mismo endpoint
 `/api/contacto` y los mismos textos i18n del formulario; cierra con la X o con `Escape`.
+Sobre el formulario incluye un **botón de WhatsApp** (verde, `#25D366`) que abre el chat
+con el número del sitio, con un separador "o" antes del formulario de email.
 
 **Pendiente técnico conocido:** el envío real de correo requiere la `RESEND_API_KEY`
 y un remitente de dominio verificado en Resend (aún por dar de alta). Afecta tanto a la
@@ -267,3 +274,8 @@ página de Contacto como al widget flotante.
 | 2026-07-17 | **i18n**: infraestructura completa (Astro `i18n`, diccionarios `es`/`en`, helpers `t`/`localizePath`); todos los textos extraídos | Web preparada para inglés; de momento solo se publica castellano. Elegido por el usuario |
 | 2026-07-18 | Hero: imagen de fondo (ilustración pueblo) + capa oscura en degradado; quitada la etiqueta redundante del nombre; título del header más elegante (fina + espaciada) | Iteración de diseño con el usuario |
 | 2026-07-18 | **Widget flotante de contacto** (tipo chat) en todas las páginas salvo Contacto | Petición del usuario |
+| 2026-07-21 | **WhatsApp** como vía de contacto adicional (694 27 36 53): en la página de Contacto y en el widget flotante | Petición del usuario |
+| 2026-07-22 | **`PageHeader` con imagen de fondo opcional** (props `image`/`imageAlt`, misma estética de degradado que el hero); aplicada a Servicios (`public/header-servicios.png`, sala de servidores) | Petición del usuario |
+| 2026-07-22 | Imagen de fondo en la cabecera de **Proyectos** (`public/header-proyectos.png`, pared de galería con plazas de España) | Petición del usuario |
+| 2026-07-22 | Imagen de fondo en la cabecera de **Sobre nosotros** (`public/header-sobre-nosotros.png`, escritorio rústico con trigal y probeta/espiga) | Petición del usuario; refuerza "Tecnología con raíces" |
+| 2026-07-22 | Imagen de fondo en la cabecera de **Contacto** (`public/header-contacto.png`, dos personas conversando junto al trigal) | Petición del usuario; refuerza "Hablemos". Con esto las 4 páginas internas llevan imagen |

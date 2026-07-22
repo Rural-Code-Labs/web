@@ -10,7 +10,12 @@ const projects = getProjects(lang);
 ---
 
 <Layout title={t("projects.title")} description={t("projects.subtitle")}>
-  <PageHeader title={t("projects.title")} subtitle={t("projects.subtitle")} />
+  <PageHeader
+    title={t("projects.title")}
+    subtitle={t("projects.subtitle")}
+    image="/header-proyectos.png"
+    imageAlt={t("projects.imageAlt")}
+  />
 
   <section class="container-rcl py-16">
     <div class="grid gap-6 md:grid-cols-2">

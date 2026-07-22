@@ -9,7 +9,12 @@ const hrefContacto = localizePath("/contacto", lang);
 ---
 
 <Layout title={t("about.title")} description={t("about.subtitle")}>
-  <PageHeader title={t("about.title")} subtitle={t("about.subtitle")} />
+  <PageHeader
+    title={t("about.title")}
+    subtitle={t("about.subtitle")}
+    image="/header-sobre-nosotros.png"
+    imageAlt={t("about.imageAlt")}
+  />
 
   <section class="container-rcl py-16">
     <div class="prose-rcl mx-auto max-w-2xl space-y-6 text-lg text-muted dark:text-forest-200">
