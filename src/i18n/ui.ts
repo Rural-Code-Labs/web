@@ -71,10 +71,42 @@ export const ui = {
     "services.title": "Servicios",
     "services.subtitle":
       "Acompañamos tu proyecto desde la idea hasta que está en línea funcionando.",
-    "services.cta.text": "¿No ves lo que buscas? Cada proyecto es distinto.",
-    "services.cta.link": "Cuéntanoslo",
     "services.imageAlt":
       "Ilustración de un taller rural con mesas de madera, portátiles y un monitor mostrando código y mapas, un rack de servidores con luces verdes y una ventana con vistas a campos de trigo al atardecer.",
+
+    // Servicios · introducción / propuesta de valor
+    "services.intro.title": "Tecnología a tu medida, sin complicaciones",
+    "services.intro.text":
+      "En Rural Code Labs acompañamos a autónomos, pymes y personas con una idea entre manos. Nos encargamos de la parte técnica —de la primera versión al mantenimiento— para que tú te centres en tu negocio. Hablas directamente con quien desarrolla, con un presupuesto claro y sin letra pequeña.",
+
+    // Servicios · qué incluye cada servicio
+    "services.included": "Incluye",
+
+    // Servicios · cómo trabajamos
+    "services.process.title": "Cómo trabajamos",
+    "services.process.subtitle":
+      "Un camino sencillo y transparente, de la idea al proyecto funcionando.",
+
+    // Servicios · tecnologías
+    "services.tech.title": "Tecnologías con las que trabajamos",
+    "services.tech.subtitle":
+      "Herramientas modernas y probadas, elegidas según lo que cada proyecto necesita.",
+
+    // Servicios · por qué nosotros
+    "services.why.title": "Por qué Rural Code Labs",
+    "services.why.subtitle":
+      "Lo que puedes esperar cuando trabajas con nosotros.",
+
+    // Servicios · preguntas frecuentes
+    "services.faq.title": "Preguntas frecuentes",
+    "services.faq.subtitle":
+      "Las dudas más habituales antes de empezar un proyecto.",
+
+    // Servicios · CTA final
+    "services.finalCta.title": "¿Hablamos de tu proyecto?",
+    "services.finalCta.text":
+      "Cuéntanos qué tienes en mente. La primera conversación es sin compromiso: te escuchamos y te decimos cómo podemos ayudarte.",
+    "services.finalCta.button": "Cuéntanos tu idea",
 
     // Página Proyectos
     "projects.title": "Proyectos",
@@ -180,10 +212,41 @@ export const ui = {
     "services.title": "Services",
     "services.subtitle":
       "We support your project from the idea all the way to running online.",
-    "services.cta.text": "Don't see what you need? Every project is different.",
-    "services.cta.link": "Tell us about it",
     "services.imageAlt":
       "Illustration of a rural workshop with wooden desks, laptops and a monitor showing code and maps, a server rack with green lights and a window overlooking wheat fields at sunset.",
+
+    // Services · intro / value proposition
+    "services.intro.title": "Technology tailored to you, without the hassle",
+    "services.intro.text":
+      "At Rural Code Labs we support freelancers, small businesses and people with an idea in mind. We take care of the technical side —from the first version to maintenance— so you can focus on your business. You talk directly to whoever builds it, with a clear quote and no small print.",
+
+    // Services · what each service includes
+    "services.included": "Includes",
+
+    // Services · how we work
+    "services.process.title": "How we work",
+    "services.process.subtitle":
+      "A simple, transparent path from the idea to a working project.",
+
+    // Services · technologies
+    "services.tech.title": "Technologies we work with",
+    "services.tech.subtitle":
+      "Modern, proven tools chosen according to what each project needs.",
+
+    // Services · why us
+    "services.why.title": "Why Rural Code Labs",
+    "services.why.subtitle": "What you can expect when you work with us.",
+
+    // Services · FAQ
+    "services.faq.title": "Frequently asked questions",
+    "services.faq.subtitle":
+      "The most common questions before starting a project.",
+
+    // Services · final CTA
+    "services.finalCta.title": "Shall we talk about your project?",
+    "services.finalCta.text":
+      "Tell us what you have in mind. The first conversation is no-commitment: we listen and tell you how we can help.",
+    "services.finalCta.button": "Tell us your idea",
 
     // Projects page
     "projects.title": "Projects",

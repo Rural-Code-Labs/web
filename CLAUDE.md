@@ -149,7 +149,8 @@ rural-code-labs-web/
     │   └── utils.ts         # getLangFromUrl, useTranslations (t), localizePath
     ├── data/
     │   ├── site.ts          # nombre, email, url, navegación (clave+ruta)
-    │   ├── services.ts      # servicios por idioma → getServices(lang)
+    │   ├── services.ts      # servicios (getServices) + proceso, diferenciadores,
+    │   │                    #   FAQ y tecnologías para la página de Servicios
     │   └── projects.ts      # proyectos por idioma → getProjects(lang)
     ├── layouts/Layout.astro # layout base (head, header, footer)
     ├── components/
@@ -279,3 +280,4 @@ página de Contacto como al widget flotante.
 | 2026-07-22 | Imagen de fondo en la cabecera de **Proyectos** (`public/header-proyectos.png`, pared de galería con plazas de España) | Petición del usuario |
 | 2026-07-22 | Imagen de fondo en la cabecera de **Sobre nosotros** (`public/header-sobre-nosotros.png`, escritorio rústico con trigal y probeta/espiga) | Petición del usuario; refuerza "Tecnología con raíces" |
 | 2026-07-22 | Imagen de fondo en la cabecera de **Contacto** (`public/header-contacto.png`, dos personas conversando junto al trigal) | Petición del usuario; refuerza "Hablemos". Con esto las 4 páginas internas llevan imagen |
+| 2026-07-22 | **Página de Servicios enriquecida** (opción "ampliar"): propuesta de valor, servicios con "qué incluye", "Cómo trabajamos", tecnologías, "Por qué nosotros", FAQ y CTA final. Datos en `services.ts` (`getProcess`/`getDifferentiators`/`getFaqs`/`technologies`); la Home sigue como resumen | Que Servicios aporte más que el resumen de la Home; contenido ajustado al mercado (pymes/autónomos/ideas) |

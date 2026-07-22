@@ -38,7 +38,7 @@ const projects = getProjects(lang);
               ))}
             </div>
             {project.url && (
-              <a href={project.url} class="mt-5 font-semibold text-forest-500 underline-offset-4 hover:underline dark:text-wheat-300">
+              <a href={project.url} target="_blank" rel="noopener noreferrer" class="mt-5 font-semibold text-forest-500 underline-offset-4 hover:underline dark:text-wheat-300">
                 {t("projects.viewProject")}
               </a>
             )}
