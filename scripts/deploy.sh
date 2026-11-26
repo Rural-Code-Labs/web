@@ -6,7 +6,8 @@
 #
 # Variables que puedes sobrescribir por entorno (con sus valores por defecto):
 #   PROJECT_ID   → proyecto de Google Cloud (obligatorio si no hay uno por defecto)
-#   REGION       → región de Cloud Run (europe-southwest1 = Madrid)
+#   REGION       → región de Cloud Run (europe-west1 = Bélgica; es la que admite
+#                  mapeo de dominios, Madrid y París NO lo permiten)
 #   SERVICE      → nombre del servicio en Cloud Run
 #   CONTACT_FROM → remitente de los correos (dominio verificado en Resend)
 #   CONTACT_TO   → destino de los mensajes del formulario
@@ -19,9 +20,9 @@
 
 set -euo pipefail
 
-REGION="${REGION:-europe-southwest1}"
+REGION="${REGION:-europe-west1}"
 SERVICE="${SERVICE:-ruralcodelabs-web}"
-CONTACT_FROM="${CONTACT_FROM:-Rural Code Labs <web@ruralcodelabs.com>}"
+CONTACT_FROM="${CONTACT_FROM:-Rural Code Labs <info@ruralcodelabs.com>}"
 CONTACT_TO="${CONTACT_TO:-info@ruralcodelabs.com}"
 SECRET_NAME="${SECRET_NAME:-resend-api-key}"
 

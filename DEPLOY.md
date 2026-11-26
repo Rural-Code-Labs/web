@@ -45,7 +45,7 @@ Objetivo: que el formulario pueda enviar correos.
 4. **API Keys → Create API Key**. Copia la clave (`re_...`); solo se muestra una vez.
 
 > El remitente (`CONTACT_FROM`) debe ser una dirección de este dominio verificado,
-> p. ej. `Rural Code Labs <web@ruralcodelabs.com>`.
+> p. ej. `Rural Code Labs <info@ruralcodelabs.com>`.
 
 ---
 
@@ -87,8 +87,8 @@ Con el script incluido (recomendado):
 Puedes ajustar valores por entorno, por ejemplo:
 
 ```bash
-REGION=europe-southwest1 \
-CONTACT_FROM="Rural Code Labs <web@ruralcodelabs.com>" \
+REGION=europe-west1 \
+CONTACT_FROM="Rural Code Labs <info@ruralcodelabs.com>" \
 CONTACT_TO=info@ruralcodelabs.com \
 ./scripts/deploy.sh
 ```
@@ -98,10 +98,10 @@ O manualmente, el comando equivalente:
 ```bash
 gcloud run deploy ruralcodelabs-web \
   --source . \
-  --region europe-southwest1 \
+  --region europe-west1 \
   --allow-unauthenticated \
   --port 8080 \
-  --set-env-vars CONTACT_FROM="Rural Code Labs <web@ruralcodelabs.com>",CONTACT_TO=info@ruralcodelabs.com \
+  --set-env-vars CONTACT_FROM="Rural Code Labs <info@ruralcodelabs.com>",CONTACT_TO=info@ruralcodelabs.com \
   --set-secrets RESEND_API_KEY=resend-api-key:latest
 ```
 
@@ -119,7 +119,7 @@ Al terminar, el comando imprime la URL del servicio
 gcloud run domain-mappings create \
   --service ruralcodelabs-web \
   --domain ruralcodelabs.com \
-  --region europe-southwest1
+  --region europe-west1
 ```
 
 El comando devuelve unos registros DNS (normalmente **A/AAAA** para el dominio raíz o un
@@ -154,7 +154,7 @@ RESEND_API_KEY=... CONTACT_FROM="..." CONTACT_TO=... \
 | Variable         | Descripción                                              | Ejemplo |
 |------------------|----------------------------------------------------------|---------|
 | `RESEND_API_KEY` | Clave de la API de Resend (vía Secret Manager)           | `re_...` |
-| `CONTACT_FROM`   | Remitente (dominio verificado en Resend)                 | `Rural Code Labs <web@ruralcodelabs.com>` |
+| `CONTACT_FROM`   | Remitente (dominio verificado en Resend)                 | `Rural Code Labs <info@ruralcodelabs.com>` |
 | `CONTACT_TO`     | Destino de los mensajes del formulario                   | `info@ruralcodelabs.com` |
 | `PORT`           | Puerto de escucha (lo inyecta Cloud Run; local: 8080)    | `8080` |
 | `HOST`           | Interfaz de escucha (en el contenedor: `0.0.0.0`)        | `0.0.0.0` |

@@ -244,7 +244,7 @@ con **Resend**. Requiere definir las variables de entorno (ver `.env.example`):
      --source . \
      --region europe-west1 \
      --allow-unauthenticated \
-     --set-env-vars CONTACT_FROM="Rural Code Labs <web@ruralcodelabs.com>",CONTACT_TO=info@ruralcodelabs.com \
+     --set-env-vars CONTACT_FROM="Rural Code Labs <info@ruralcodelabs.com>",CONTACT_TO=info@ruralcodelabs.com \
      --set-secrets RESEND_API_KEY=resend-api-key:latest
    ```
    (Guardar la API key de Resend en **Secret Manager** como `resend-api-key`.)

@@ -6,6 +6,8 @@
 
 <p><em>Desarrollo Digital y Laboratorio de Ideas</em></p>
 
+<p><a href="https://ruralcodelabs.com"><strong>ruralcodelabs.com</strong></a></p>
+
 <p>
   <img alt="Astro" src="https://img.shields.io/badge/Astro-5-BC52EE?logo=astro&logoColor=white" />
   <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-4-38BDF8?logo=tailwindcss&logoColor=white" />
@@ -26,14 +28,18 @@ para crecer (blog, servicio de hosting propio, etc.).
 
 ## ✨ Características
 
-- 🌱 **5 secciones**: Inicio · Servicios · Proyectos · Sobre nosotros · Contacto
+- 🌱 **5 secciones**: Inicio · Servicios · Proyectos · Acerca de · Contacto
 - 🌗 **Modo claro / oscuro** con una "esquina de página doblada" animada (y respeto por la
   preferencia del sistema)
 - 🌐 **Internacionalización (i18n)**: castellano activo e **inglés preparado** para activar
 - ✉️ **Formulario de contacto** con [Resend](https://resend.com), más un **widget flotante**
   de contacto (tipo chat) en todas las páginas salvo Contacto
+- ⚖️ **Cumplimiento RGPD**: políticas de privacidad y cookies, casilla de consentimiento no
+  premarcada (validada también en servidor) y email ofuscado
+- 🍪 **Sin cookies y sin banner**: cero analítica, cero píxeles y **tipografías
+  autoalojadas** (no se carga nada desde servidores de Google)
 - 🎨 Identidad de marca propia (probeta + espiga), paleta verde bosque / dorado trigo
-- ⚡ **SSR** con `@astrojs/node` + **Dockerfile**, listo para **Google Cloud Run**
+- ⚡ **SSR** con `@astrojs/node` + **Dockerfile**, desplegada en **Google Cloud Run**
 
 ## 🛠️ Stack
 
@@ -42,6 +48,7 @@ para crecer (blog, servicio de hosting propio, etc.).
 | Framework | [Astro 5](https://astro.build) (SSR, adaptador Node) |
 | Estilos | [Tailwind CSS 4](https://tailwindcss.com) |
 | Lenguaje | TypeScript |
+| Tipografías | [@fontsource](https://fontsource.org) (Inter + Poppins, autoalojadas) |
 | Correo | [Resend](https://resend.com) (envío) · [Forward Email](https://forwardemail.net) (recepción) |
 | Despliegue | Docker → [Google Cloud Run](https://cloud.google.com/run) |
 
@@ -73,10 +80,10 @@ node ./dist/server/entry.mjs   # arranca la build como en el contenedor
 ```
 src/
 ├── i18n/            # diccionarios (es/en) y helpers de traducción
-├── data/            # site, servicios y proyectos (por idioma)
+├── data/            # site, audiences, services, projects y legal (por idioma)
 ├── layouts/         # Layout base (head, tema, header/footer)
-├── components/      # Header, Footer, PageHeader, ContactWidget
-├── pages/           # las 5 páginas + api/contacto.ts (endpoint del formulario)
+├── components/      # Header, Footer, PageHeader, ContactWidget, Email, LegalContent
+├── pages/           # las 5 páginas + las 2 legales + api/contacto.ts
 └── styles/          # Tailwind + tokens de marca
 ```
 
@@ -99,10 +106,26 @@ variables de entorno (ver [`.env.example`](.env.example)):
 | `CONTACT_FROM` | Remitente (dominio verificado en Resend) |
 | `CONTACT_TO` | Destino de los mensajes |
 
+## ⚖️ Legal y privacidad
+
+La web publica **Política de privacidad** y **Política de cookies** (`src/data/legal.ts`,
+por idioma). No instala ninguna cookie: el tema claro/oscuro se guarda en `localStorage` y
+las tipografías se sirven desde el propio dominio, así que no hace falta banner.
+
+El **Aviso legal** está escrito pero **sin publicar** hasta que el alta de la actividad sea
+efectiva; por eso la web no expone NIF ni domicilio. Para reponerlo: recrear
+`src/pages/aviso-legal.astro`, volver a añadir su entrada en `legalNavItems` (`src/data/site.ts`)
+y completar el domicilio en `owner`. Detalles en [`CLAUDE.md`](CLAUDE.md).
+
 ## ☁️ Despliegue
 
-La web se despliega como contenedor en **Google Cloud Run**. Guía paso a paso (DNS, correo,
-secretos y despliegue) en [`DEPLOY.md`](DEPLOY.md). Atajo:
+La web corre como contenedor en **Google Cloud Run**, región **`europe-west1`** (Bélgica),
+con el dominio `ruralcodelabs.com` mapeado desde **Google Cloud DNS**.
+
+> ⚠️ Cloud Run **no permite mapear dominios** desde `europe-southwest1` (Madrid) ni
+> `europe-west9` (París). De ahí la elección de `europe-west1`.
+
+Guía paso a paso (DNS, correo, secretos y despliegue) en [`DEPLOY.md`](DEPLOY.md). Atajo:
 
 ```bash
 ./scripts/deploy.sh
