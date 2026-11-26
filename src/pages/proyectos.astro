@@ -21,27 +21,42 @@ const projects = getProjects(lang);
     <div class="grid gap-6 md:grid-cols-2">
       {
         projects.map((project) => (
-          <article class="flex flex-col rounded-2xl border border-forest-100 bg-white p-8 dark:border-forest-700 dark:bg-forest-800">
-            <div class="flex items-center justify-between gap-3">
-              <h2 class="text-xl font-semibold text-forest-500 dark:text-forest-50">{project.name}</h2>
-              <span class="rounded-full bg-wheat-50 px-2.5 py-1 text-xs font-medium text-wheat-600 dark:bg-wheat-400/15 dark:text-wheat-300">
-                {t(project.status)}
-              </span>
-            </div>
-            <p class="mt-1 text-sm font-medium text-muted dark:text-forest-200">{project.tagline}</p>
-            <p class="mt-3 flex-1 text-muted dark:text-forest-200">{project.description}</p>
-            <div class="mt-5 flex flex-wrap gap-2">
-              {project.tags.map((tag) => (
-                <span class="rounded-md bg-forest-50 px-2 py-1 text-xs font-medium text-forest-500 dark:bg-forest-700 dark:text-wheat-300">
-                  {tag}
-                </span>
-              ))}
-            </div>
-            {project.url && (
-              <a href={project.url} target="_blank" rel="noopener noreferrer" class="mt-5 font-semibold text-forest-500 underline-offset-4 hover:underline dark:text-wheat-300">
-                {t("projects.viewProject")}
-              </a>
+          <article class="flex flex-col overflow-hidden rounded-2xl border border-forest-100 bg-white dark:border-forest-700 dark:bg-forest-800">
+            {project.image && (
+              <img
+                src={project.image}
+                alt={project.imageAlt}
+                width="800"
+                height="500"
+                loading="lazy"
+                class="aspect-[16/10] w-full border-b border-forest-100 object-cover object-top dark:border-forest-700"
+              />
             )}
+            <div class="flex flex-1 flex-col p-8">
+              <div class="flex items-center justify-between gap-3">
+                <h2 class="text-xl font-semibold text-forest-500 dark:text-forest-50">{project.name}</h2>
+                <span class="rounded-full bg-wheat-50 px-2.5 py-1 text-xs font-medium text-wheat-600 dark:bg-wheat-400/15 dark:text-wheat-300">
+                  {t(project.status)}
+                </span>
+              </div>
+              <p class="mt-1 text-sm font-medium text-muted dark:text-forest-200">{project.tagline}</p>
+              <p class="mt-2 text-xs font-semibold uppercase tracking-wide text-wheat-600 dark:text-wheat-400">
+                {project.kind === "own" ? t("projects.own") : t("projects.client")}
+              </p>
+              <p class="mt-3 flex-1 text-muted dark:text-forest-200">{project.description}</p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <span class="rounded-md bg-forest-50 px-2 py-1 text-xs font-medium text-forest-500 dark:bg-forest-700 dark:text-wheat-300">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              {project.url && (
+                <a href={project.url} target="_blank" rel="noopener noreferrer" class="mt-5 font-semibold text-forest-500 underline-offset-4 hover:underline dark:text-wheat-300">
+                  {t("projects.viewProject")}
+                </a>
+              )}
+            </div>
           </article>
         ))
       }

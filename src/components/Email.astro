@@ -1,0 +1,33 @@
+---
+// Email ofuscado: el HTML servido no contiene la dirección en texto plano ni el
+// mailto:, se montan en el cliente. Sin JS se ve "info (arroba) dominio", que sigue
+// siendo legible para una persona.
+import { emailParts } from "../data/site";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+---
+
+<span
+  class:list={["rcl-email", className]}
+  data-user={emailParts.user}
+  data-domain={emailParts.domain}>{emailParts.user} (arroba) {emailParts.domain}</span
+>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".rcl-email").forEach((el) => {
+    const { user, domain } = el.dataset;
+    if (!user || !domain) return;
+
+    const address = `${user}@${domain}`;
+    const link = document.createElement("a");
+    link.href = `mailto:${address}`;
+    link.textContent = address;
+    link.className = "underline-offset-4 hover:underline";
+
+    el.replaceChildren(link);
+  });
+</script>

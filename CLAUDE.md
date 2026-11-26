@@ -2,13 +2,20 @@
 
 > Documento vivo del proyecto. Aquí se va guardando todo lo que se decide sobre la web
 > de Rural Code Labs: objetivos, decisiones, arquitectura, contenido y tareas pendientes.
-> Última actualización: 2026-07-17
+> Última actualización: 2026-11-21
 
 ---
 
 ## 1. Resumen del proyecto
 
-- **Qué es Rural Code Labs:** proyecto de desarrollo digital y laboratorio de ideas.
+- **Qué es Rural Code Labs:** nombre comercial cuyo **titular es una persona física**
+  (Rafael García Álvarez). **No es una sociedad.**
+- **Tono de los textos:** se habla **siempre como "Rural Code Labs"** (voz de marca,
+  neutra, en plural de marca), **nunca en primera persona del singular**. Así los textos
+  siguen valiendo tal cual si en el futuro se suma alguien más al proyecto. Nunca "S.L.",
+  "empresa", "equipo" ni "plantilla". El hecho de que detrás haya una persona física —y
+  quién es— se indica de forma **explícita** en *Acerca de* y en las páginas legales, que
+  es donde tiene efectos jurídicos.
 - **Eslogan:** _Desarrollo Digital y Laboratorio de Ideas_
 - **Rol de esta web:** es "la base" / punto de partida de la presencia online. Sirve para
   presentar Rural Code Labs, captar contactos y mostrar los proyectos en marcha, con
@@ -24,8 +31,23 @@
 
 ## 3. Público objetivo
 
-_(Pendiente de concretar — probablemente clientes potenciales de desarrollo digital y
-personas/empresas interesadas en los proyectos y servicios.)_
+Proyectos con propósito que están dando sus primeros pasos en lo digital y para los que
+los recursos técnicos suelen ser un obstáculo:
+
+- **Asociaciones y ONGs** — visibilidad de su causa, gestión de comunidades, digitalización
+  de patrimonio cultural.
+- **Pequeños comercios y emprendedores** — su primera web profesional, sólida y escalable.
+- **Iniciativas locales** — apps y herramientas para dinamizar el entorno rural, deportivo
+  y social.
+
+**Mensaje central:** "La tecnología al servicio de tu propósito". Una presencia digital
+profesional no debería ser un privilegio de las grandes corporaciones. Rural Code Labs no es
+una agencia tradicional sino un **socio tecnológico** que se implica en la idea, resuelve lo
+técnico y da herramientas para que el cliente se centre en su misión.
+
+**Servicios** ("De la idea a la pantalla"): Diseño y Desarrollo Web · Desarrollo de
+Aplicaciones · Consultoría Tecnológica (servidores, bases de datos, código abierto según
+presupuesto).
 
 ## 4. Contenido / Secciones
 
@@ -98,7 +120,9 @@ Propuesta inicial (por confirmar):
   - Dorado oscuro (hover acento): `#B78A22`
   - Gris texto secundario: `#4A5A52`
 - **Tipografía (provisional):** **Poppins** para títulos (geométrica, encaja con el logo)
-  e **Inter** para el texto. Cargadas desde Google Fonts. Revisable.
+  e **Inter** para el texto. **Autoalojadas** con `@fontsource` (importadas en
+  `global.css`): NO se cargan desde los servidores de Google, para no hacer peticiones
+  a terceros y poder prescindir del banner de cookies.
 - **Tono / estilo:** natural + técnico. Limpio, moderno, con toque orgánico/rural.
 - **Modo oscuro:** implementado. Sigue la preferencia del sistema por defecto y el usuario
   puede forzarlo con una **"esquina de página doblada"** (page-curl) fija en la esquina
@@ -149,21 +173,28 @@ rural-code-labs-web/
     │   └── utils.ts         # getLangFromUrl, useTranslations (t), localizePath
     ├── data/
     │   ├── site.ts          # nombre, email, url, navegación (clave+ruta)
+    │   ├── audiences.ts     # "A quién ayudo" (getAudiences) — Home
+    │   ├── legal.ts         # textos de aviso legal, privacidad y cookies (por idioma)
     │   ├── services.ts      # servicios (getServices) + proceso, diferenciadores,
     │   │                    #   FAQ y tecnologías para la página de Servicios
     │   └── projects.ts      # proyectos por idioma → getProjects(lang)
     ├── layouts/Layout.astro # layout base (head, header, footer)
     ├── components/
     │   ├── Header.astro     # cabecera + menú responsive + tema
-    │   ├── Footer.astro
+    │   ├── Footer.astro      # incluye los enlaces legales y el email ofuscado
+    │   ├── Email.astro       # email ofuscado (se monta en el cliente)
+    │   ├── LegalContent.astro # cuerpo de las páginas legales
     │   ├── PageHeader.astro  # cabecera de páginas internas (fondo con imagen opcional)
     │   └── ContactWidget.astro # botón flotante + panel de contacto (tipo chat)
     └── pages/
         ├── index.astro          # Inicio (hero, servicios, proyectos, CTA)
         ├── servicios.astro
         ├── proyectos.astro
-        ├── sobre-nosotros.astro
+        ├── acerca-de.astro
         ├── contacto.astro       # formulario (envía por fetch a /api/contacto)
+        ├── aviso-legal.astro
+        ├── politica-privacidad.astro
+        ├── politica-cookies.astro
         └── api/
             └── contacto.ts      # endpoint POST: valida y envía con Resend
 ```
@@ -231,6 +262,45 @@ con el número del sitio, con un separador "o" antes del formulario de email.
 y un remitente de dominio verificado en Resend (aún por dar de alta). Afecta tanto a la
 página de Contacto como al widget flotante.
 
+## 7 bis. Cumplimiento legal (España)
+
+La web cumple LSSI-CE, RGPD/LOPDGDD y normativa de cookies:
+
+- **Páginas legales publicadas** (enlazadas desde el pie en todas las páginas):
+  `/politica-privacidad` y `/politica-cookies`. Su contenido vive en `src/data/legal.ts`
+  (por idioma) y se pinta con `components/LegalContent.astro`.
+- **Aviso legal: NO publicado de momento.** La actividad no está dada de alta todavía
+  (alta prevista para abril), así que la web no expone NIF ni domicilio. El texto ya está
+  escrito en `legal.ts` (`getLegalNotice`) y las claves `legal.notice.*` en `ui.ts`.
+  **Para republicarlo:** recrear `src/pages/aviso-legal.astro`, volver a añadir su entrada
+  en `legalNavItems` (`site.ts`) y completar el domicilio `[ENTRE CORCHETES]`.
+- **Titular** (datos reales, en `site.ts` → `owner`): Rafael García Álvarez, nombre
+  comercial "Rural Code Labs", NIF `[NIF]`, domicilio [DOMICILIO].
+  De estos datos, en la web publicada **solo aparece el nombre** (como responsable del
+  tratamiento en la Política de privacidad); el NIF y el domicilio no se muestran.
+- **Formulario de contacto:** solo pide nombre, email y mensaje. Incluye la **información
+  básica de protección de datos** (primera capa) junto al botón y una **casilla no
+  premarcada y obligatoria** de la Política de privacidad. El consentimiento se valida
+  también en el servidor (`/api/contacto` devuelve `error: "privacy"` si falta).
+- **Cookies:** la web **no instala ninguna cookie**. Solo usa `localStorage` para el tema
+  claro/oscuro (no es cookie, no sale del navegador). Sin Google Analytics ni píxeles.
+  Las tipografías son autoalojadas. Por eso **no hay banner de cookies**.
+  - Si algún día se añade analítica debe ser **sin cookies** (Plausible, Umami…) y
+    reflejarse en la política. Si se añadiera cualquier cookie no técnica, haría falta un
+    banner con "Aceptar" y "Rechazar" igual de visibles, sin cargar nada antes.
+  - No incrustar YouTube, Google Maps ni redes sociales: enlace o "clic para cargar"
+    (YouTube siempre en modo `youtube-nocookie`).
+- **Email ofuscado:** `components/Email.astro` monta la dirección en el cliente, así que
+  no viaja en texto plano en el HTML. Se usa en el pie, en Contacto y en los textos legales.
+- **Enlaces externos:** todos con `rel="noopener"` (se usa `noopener noreferrer`).
+- **Tono comercial:** no se publican precios, tarifas, presupuestos ni planes. Las
+  colaboraciones se presentan como ayuda **sin coste "de momento"**, según disponibilidad
+  y a valorar caso a caso, y no se prometen plazos, resultados ni mantenimiento indefinido.
+
+**Pendiente antes de publicar:** completar los datos marcados `[ENTRE CORCHETES]` en
+`src/data/site.ts` (resto del domicilio) y `src/data/legal.ts` (fecha de publicación,
+mecanismo de transferencia internacional de Resend y país de Forward Email).
+
 ## 8. Tareas pendientes
 
 - [x] Confirmar stack (Astro)
@@ -238,10 +308,12 @@ página de Contacto como al widget flotante.
 - [x] Logo y paleta de colores definidos
 - [x] Crear esqueleto del proyecto Astro (con Tailwind y las 5 secciones)
 - [x] Elegir tipografía (Poppins para títulos, Inter para texto — provisional)
-- [ ] Redactar contenido real (textos de servicios, proyectos, sobre nosotros)
+- [x] Redactar contenido real (textos de servicios, proyectos, sobre mí)
+- [x] Páginas legales (aviso legal, privacidad, cookies) + consentimiento en el formulario
+- [ ] Completar los datos `[ENTRE CORCHETES]` de `site.ts` y `legal.ts` antes de publicar
 - [x] Conectar el formulario de contacto a un servicio de envío (Resend + `/api/contacto`)
   - [ ] Dar de alta la cuenta de Resend, verificar dominio y poner `RESEND_API_KEY`
-- [ ] Concretar público objetivo
+- [x] Concretar público objetivo (asociaciones/ONGs, pequeños comercios, iniciativas locales)
 - [x] Elegir dominio (`ruralcodelabs.com`)
 - [x] Elegir hosting/despliegue (Google Cloud Run, contenedor)
 - [x] Definir correo: Forward Email (recepción) + Resend (envío)
@@ -281,3 +353,10 @@ página de Contacto como al widget flotante.
 | 2026-07-22 | Imagen de fondo en la cabecera de **Sobre nosotros** (`public/header-sobre-nosotros.png`, escritorio rústico con trigal y probeta/espiga) | Petición del usuario; refuerza "Tecnología con raíces" |
 | 2026-07-22 | Imagen de fondo en la cabecera de **Contacto** (`public/header-contacto.png`, dos personas conversando junto al trigal) | Petición del usuario; refuerza "Hablemos". Con esto las 4 páginas internas llevan imagen |
 | 2026-07-22 | **Página de Servicios enriquecida** (opción "ampliar"): propuesta de valor, servicios con "qué incluye", "Cómo trabajamos", tecnologías, "Por qué nosotros", FAQ y CTA final. Datos en `services.ts` (`getProcess`/`getDifferentiators`/`getFaqs`/`technologies`); la Home sigue como resumen | Que Servicios aporte más que el resumen de la Home; contenido ajustado al mercado (pymes/autónomos/ideas) |
+| 2026-09-18 | **Reorientación de todos los textos** al texto de la iniciativa: hero "La tecnología al servicio de tu propósito", nuevas secciones en Home ("Nacidos para ayudar e impulsar ideas" y "A quién ayudamos"), servicios reducidos a 3 (Web · Apps · Consultoría), Sobre nosotros, FAQ, diferenciadores y Contacto orientados a asociaciones/ONGs, pequeños comercios e iniciativas locales | Texto de posicionamiento aportado por el usuario |
+| 2026-11-21 | **Adecuación legal (LSSI, RGPD/LOPDGDD y cookies)**: páginas de Aviso legal, Política de privacidad y Política de cookies; enlaces legales en el pie; casilla de consentimiento no premarcada + información básica en el formulario (validada también en servidor); tipografías autoalojadas con `@fontsource` en lugar de Google Fonts; email ofuscado | Requisito legal para publicar la web en España |
+| 2026-11-21 | **Cambio de identidad en los textos**: Rural Code Labs pasa a presentarse como el nombre comercial de un desarrollador independiente (persona física), en primera persona del singular, sin precios ni ofertas comerciales; las colaboraciones son ayuda sin coste "de momento", según disponibilidad y a valorar caso a caso | Reflejar la realidad jurídica y evitar compromisos comerciales no deseados |
+| 2026-11-21 | **Proyectos**: se añade osinvitan.com como proyecto propio y Sorgiña Meiga pasa a "proyecto realizado"; cada proyecto indica si es propio o trabajo para terceros | Petición del usuario |
+| 2026-11-21 | **Tono neutro de marca** en todos los textos (se retira la primera persona del singular) para que no haya que reescribirlos si en el futuro se incorpora alguien más; se mantiene explícito en *Acerca de* y en las páginas legales que el titular es una persona física | Petición del usuario |
+| 2026-11-21 | Se retira **Ommadawn** del portfolio (de momento) y se añaden **capturas** de osinvitan.com y sorginameiga.com en las tarjetas de Proyectos | Petición del usuario |
+| 2026-11-26 | **Aviso legal retirado temporalmente** y Política de privacidad sin NIF ni domicilio (responsable = nombre + email). Motivo: la actividad no estará dada de alta hasta abril; el RGPD sí exige identificar al responsable por el formulario, pero no el NIF ni el domicilio, que son requisitos de la LSSI | Petición del usuario |

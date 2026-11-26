@@ -1,11 +1,12 @@
 ---
 // Widget flotante de contacto (tipo "chat"): botón abajo a la derecha que abre un
 // panel con el formulario. Envía al mismo endpoint que la página de contacto.
-import { getLangFromUrl, useTranslations } from "../i18n/utils";
+import { getLangFromUrl, useTranslations, localizePath } from "../i18n/utils";
 import { whatsappUrl } from "../data/site";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const hrefPrivacidad = localizePath("/politica-privacidad", lang);
 ---
 
 <!-- Botón flotante -->
@@ -94,6 +95,20 @@ const t = useTranslations(lang);
         <label for="cw-website">{t("contact.form.hpLabel")}</label>
         <input type="text" id="cw-website" name="website" tabindex="-1" autocomplete="off" />
       </div>
+      <!-- Consentimiento: casilla NO premarcada y obligatoria -->
+      <div class="flex items-start gap-2">
+        <input
+          type="checkbox" id="cw-privacy" name="privacy" required
+          class="mt-0.5 h-4 w-4 shrink-0 rounded border-forest-200 text-forest-500 focus:ring-2 focus:ring-forest-500/30 dark:border-forest-600 dark:bg-forest-900"
+        />
+        <label for="cw-privacy" class="text-xs leading-relaxed text-muted dark:text-forest-200">
+          {t("contact.form.privacyAccept")}{" "}
+          <a href={hrefPrivacidad} class="font-medium text-forest-500 underline underline-offset-4 dark:text-wheat-300">
+            {t("contact.form.privacyLink")}
+          </a>.
+        </label>
+      </div>
+
       <button
         type="submit"
         id="cw-submit"
@@ -109,6 +124,7 @@ const t = useTranslations(lang);
         data-sending={t("contact.form.sending")}
         data-success={t("contact.form.success")}
         data-error={t("contact.form.error")}
+        data-privacy={t("contact.form.privacyRequired")}
       ></p>
     </form>
   </div>
@@ -126,6 +142,7 @@ const t = useTranslations(lang);
     sending: status?.dataset.sending ?? "…",
     success: status?.dataset.success ?? "OK",
     error: status?.dataset.error ?? "Error",
+    privacy: status?.dataset.privacy ?? "Error",
   };
 
   function openPanel() {
@@ -151,6 +168,13 @@ const t = useTranslations(lang);
     e.preventDefault();
     if (!status || !submit) return;
 
+    const privacy = form.elements.namedItem("privacy") as HTMLInputElement;
+    if (!privacy.checked) {
+      status.textContent = msg.privacy;
+      status.className = "text-center text-xs font-medium text-red-600 dark:text-red-400";
+      return;
+    }
+
     submit.disabled = true;
     status.textContent = msg.sending;
     status.className = "text-center text-xs text-muted dark:text-forest-200";
@@ -163,6 +187,7 @@ const t = useTranslations(lang);
           name: (form.elements.namedItem("name") as HTMLInputElement).value,
           email: (form.elements.namedItem("email") as HTMLInputElement).value,
           message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
+          privacy: privacy.checked,
         }),
       });
       const data = await res.json().catch(() => ({}));

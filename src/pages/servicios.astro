@@ -6,6 +6,7 @@ import {
   getProcess,
   getDifferentiators,
   getFaqs,
+  serviceIcons,
   technologies,
 } from "../data/services";
 import { getLangFromUrl, useTranslations, localizePath } from "../i18n/utils";
@@ -17,14 +18,6 @@ const process = getProcess(lang);
 const differentiators = getDifferentiators(lang);
 const faqs = getFaqs(lang);
 const hrefContacto = localizePath("/contacto", lang);
-
-// Iconos por servicio (mismos trazos que en la Home).
-const iconPaths: Record<string, string> = {
-  code: "M8 6l-6 6 6 6M16 6l6 6-6 6",
-  flask: "M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9",
-  server: "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01",
-  layout: "M3 4h18v16H3zM3 9h18M9 9v11",
-};
 ---
 
 <Layout title={t("services.title")} description={t("services.subtitle")}>
@@ -44,20 +37,30 @@ const iconPaths: Record<string, string> = {
       <p class="mt-5 text-lg leading-relaxed text-muted dark:text-forest-200">
         {t("services.intro.text")}
       </p>
+
+      <!-- Cómo son las colaboraciones: sin coste de momento, según disponibilidad -->
+      <div class="mt-10 rounded-2xl border border-wheat-200 bg-wheat-50/70 p-6 text-left dark:border-wheat-400/30 dark:bg-wheat-400/10">
+        <h3 class="font-display text-lg font-semibold text-forest-500 dark:text-wheat-300">
+          {t("services.collab.title")}
+        </h3>
+        <p class="mt-2 leading-relaxed text-muted dark:text-forest-200">
+          {t("services.collab.text")}
+        </p>
+      </div>
     </div>
   </section>
 
   <!-- SERVICIOS CON DETALLE -->
   <section class="border-y border-forest-100 bg-forest-50/50 py-16 md:py-20 dark:border-forest-800 dark:bg-forest-900/40">
     <div class="container-rcl">
-      <div class="grid gap-6 md:grid-cols-2">
+      <div class="grid gap-6 lg:grid-cols-3">
         {
           services.map((service) => (
             <article class="flex flex-col rounded-2xl border border-forest-100 bg-white p-8 dark:border-forest-700 dark:bg-forest-800">
               <div class="flex items-center gap-4">
                 <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-forest-50 text-forest-500 dark:bg-forest-700 dark:text-wheat-300">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d={iconPaths[service.icon]} />
+                    <path d={serviceIcons[service.icon]} />
                   </svg>
                 </div>
                 <h3 class="text-xl font-semibold text-forest-500 dark:text-forest-50">

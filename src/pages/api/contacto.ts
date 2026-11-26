@@ -10,7 +10,7 @@ export const prerender = false;
 //   CONTACT_TO     → destino de los mensajes (tu Gmail / info@ruralcodelabs.com).
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const CONTACT_FROM =
-  process.env.CONTACT_FROM ?? "Rural Code Labs <web@ruralcodelabs.com>";
+  process.env.CONTACT_FROM ?? "Rural Code Labs <info@ruralcodelabs.com>";
 const CONTACT_TO = process.env.CONTACT_TO ?? "info@ruralcodelabs.com";
 
 const json = (data: unknown, status = 200) =>
@@ -20,6 +20,12 @@ const json = (data: unknown, status = 200) =>
   });
 
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+// Normaliza "Nombre <email@dom.com>" → "email@dom.com" para validar el remitente.
+const extractEmail = (v: string) => {
+  const match = v.match(/<([^>]+)>/);
+  return (match ? match[1] : v).trim();
+};
 
 const escapeHtml = (v: string) =>
   v
@@ -39,6 +45,7 @@ export const POST: APIRoute = async ({ request }) => {
   let email = "";
   let message = "";
   let honeypot = "";
+  let privacy = false;
   try {
     const ct = request.headers.get("content-type") ?? "";
     if (ct.includes("application/json")) {
@@ -47,12 +54,14 @@ export const POST: APIRoute = async ({ request }) => {
       email = String(body.email ?? "").trim();
       message = String(body.message ?? "").trim();
       honeypot = String(body.website ?? "").trim();
+      privacy = body.privacy === true || body.privacy === "on";
     } else {
       const form = await request.formData();
       name = String(form.get("name") ?? "").trim();
       email = String(form.get("email") ?? "").trim();
       message = String(form.get("message") ?? "").trim();
       honeypot = String(form.get("website") ?? "").trim();
+      privacy = form.get("privacy") !== null;
     }
   } catch {
     return json({ ok: false, error: "invalid" }, 400);
@@ -63,8 +72,16 @@ export const POST: APIRoute = async ({ request }) => {
     return json({ ok: true }); // fingimos éxito y descartamos en silencio
   }
 
+  // Consentimiento informado (RGPD): sin él no se trata el mensaje.
+  if (!privacy) {
+    return json({ ok: false, error: "privacy" }, 400);
+  }
+
   if (!name || !email || !message) {
     return json({ ok: false, error: "missing" }, 400);
+  }
+  if (name.length > 200 || email.length > 200) {
+    return json({ ok: false, error: "too_long" }, 400);
   }
   if (!isEmail(email)) {
     return json({ ok: false, error: "email" }, 400);
@@ -73,26 +90,38 @@ export const POST: APIRoute = async ({ request }) => {
     return json({ ok: false, error: "too_long" }, 400);
   }
 
-  const resend = new Resend(RESEND_API_KEY);
-  const { error } = await resend.emails.send({
-    from: CONTACT_FROM,
-    to: CONTACT_TO,
-    replyTo: email,
-    subject: `Nuevo contacto web — ${name}`,
-    text: `Nombre: ${name}\nEmail: ${email}\n\n${message}`,
-    html: `
-      <h2>Nuevo mensaje desde ruralcodelabs.com</h2>
-      <p><strong>Nombre:</strong> ${escapeHtml(name)}</p>
-      <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-      <p><strong>Mensaje:</strong></p>
-      <p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>
-    `,
-  });
-
-  if (error) {
-    console.error("Error de Resend:", error);
-    return json({ ok: false, error: "send" }, 502);
+  // El remitente debe ser una dirección verificada en Resend.
+  if (!isEmail(extractEmail(CONTACT_FROM))) {
+    console.error("CONTACT_FROM no tiene un formato de email válido:", CONTACT_FROM);
+    return json({ ok: false, error: "config" }, 500);
   }
 
-  return json({ ok: true });
+  const resend = new Resend(RESEND_API_KEY);
+
+  try {
+    const { error } = await resend.emails.send({
+      from: CONTACT_FROM,
+      to: CONTACT_TO,
+      replyTo: email,
+      subject: `Nuevo contacto web — ${name}`,
+      text: `Nombre: ${name}\nEmail: ${email}\n\n${message}`,
+      html: `
+        <h2>Nuevo mensaje desde ruralcodelabs.com</h2>
+        <p><strong>Nombre:</strong> ${escapeHtml(name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+        <p><strong>Mensaje:</strong></p>
+        <p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>
+      `,
+    });
+
+    if (error) {
+      console.error("Error de Resend:", JSON.stringify(error, null, 2));
+      return json({ ok: false, error: "send" }, 502);
+    }
+
+    return json({ ok: true });
+  } catch (err) {
+    console.error("Excepción al enviar con Resend:", err);
+    return json({ ok: false, error: "send" }, 502);
+  }
 };

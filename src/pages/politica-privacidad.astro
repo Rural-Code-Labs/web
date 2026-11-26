@@ -1,0 +1,15 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import LegalContent from "../components/LegalContent.astro";
+import { getPrivacyPolicy } from "../data/legal";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<Layout title={t("legal.privacy.title")} description={t("legal.privacy.subtitle")}>
+  <PageHeader title={t("legal.privacy.title")} subtitle={t("legal.privacy.subtitle")} />
+  <LegalContent sections={getPrivacyPolicy(lang)} />
+</Layout>

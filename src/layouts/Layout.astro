@@ -54,13 +54,6 @@ const showContactWidget = !Astro.url.pathname.includes("/contacto");
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={lang === "en" ? "en_US" : "es_ES"} />
 
-    <!-- Tipografías -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body class="min-h-screen bg-white text-ink antialiased flex flex-col dark:bg-forest-900 dark:text-forest-50">
     <Header />

@@ -1,0 +1,15 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import LegalContent from "../components/LegalContent.astro";
+import { getCookiePolicy } from "../data/legal";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<Layout title={t("legal.cookies.title")} description={t("legal.cookies.subtitle")}>
+  <PageHeader title={t("legal.cookies.title")} subtitle={t("legal.cookies.subtitle")} />
+  <LegalContent sections={getCookiePolicy(lang)} />
+</Layout>

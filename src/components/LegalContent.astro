@@ -1,0 +1,53 @@
+---
+// Cuerpo de las páginas legales: lista de secciones con párrafos y/o puntos.
+import type { LegalSection } from "../data/legal";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+interface Props {
+  sections: LegalSection[];
+}
+
+const { sections } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section class="container-rcl py-16">
+  <div class="mx-auto max-w-3xl">
+    <p class="text-sm text-muted dark:text-forest-300">
+      {t("legal.lastUpdated")}&nbsp;{t("legal.updatedDate")}
+    </p>
+
+    <div class="mt-10 space-y-10">
+      {
+        sections.map((section) => (
+          <section>
+            <h2 class="font-display text-xl font-semibold text-forest-500 dark:text-forest-50">
+              {section.heading}
+            </h2>
+            {section.paragraphs?.map((paragraph) => (
+              <p class="mt-4 leading-relaxed text-muted dark:text-forest-200">
+                <Fragment set:html={paragraph} />
+              </p>
+            ))}
+            {section.list && (
+              <ul class="mt-4 space-y-2.5">
+                {section.list.map((item) => (
+                  <li class="flex items-start gap-2.5 leading-relaxed text-muted dark:text-forest-200">
+                    <span
+                      class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-wheat-400"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      <Fragment set:html={item} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # Claude Code (config local/personal)
 .claude/settings.local.json
+
+# Claude Code (configuración local personal)
+.claude/settings.local.json
