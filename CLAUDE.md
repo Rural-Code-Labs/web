@@ -242,7 +242,7 @@ con **Resend**. Requiere definir las variables de entorno (ver `.env.example`):
    ```
    gcloud run deploy ruralcodelabs-web \
      --source . \
-     --region europe-southwest1 \
+     --region europe-west1 \
      --allow-unauthenticated \
      --set-env-vars CONTACT_FROM="Rural Code Labs <web@ruralcodelabs.com>",CONTACT_TO=info@ruralcodelabs.com \
      --set-secrets RESEND_API_KEY=resend-api-key:latest

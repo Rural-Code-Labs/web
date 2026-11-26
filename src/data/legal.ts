@@ -204,7 +204,7 @@ const privacyPolicy: Record<Lang, LegalSection[]> = {
         `No se ceden tus datos a terceros, salvo obligación legal. Para que la web y el correo funcionen, intervienen los siguientes proveedores como encargados del tratamiento, con los que se mantiene el correspondiente contrato previsto en el art. 28 RGPD:`,
       ],
       list: [
-        `<strong>Alojamiento web:</strong> Google Cloud Platform (Google Cloud EMEA Limited / Google LLC). La web se aloja en Google Cloud Run en la región <strong>europe-southwest1 (Madrid, España)</strong>, dentro del Espacio Económico Europeo.`,
+        `<strong>Alojamiento web:</strong> Google Cloud Platform (Google Cloud EMEA Limited / Google LLC). La web se aloja en Google Cloud Run en la región <strong>europe-west1 (Bélgica)</strong>, dentro del Espacio Económico Europeo.`,
         `<strong>Envío del correo del formulario:</strong> Resend. El envío se realiza desde servidores situados en la Unión Europea (región <code>eu-west-1</code>). Si el proveedor tratase datos fuera del Espacio Económico Europeo, la transferencia quedaría amparada por las garantías previstas en el RGPD.`,
         `<strong>Recepción del correo:</strong> Forward Email, que redirige los mensajes enviados a la dirección de contacto al buzón personal del responsable. Si el proveedor tratase datos fuera del Espacio Económico Europeo, la transferencia quedaría amparada por las garantías previstas en el RGPD.`,
       ],
@@ -276,7 +276,7 @@ const privacyPolicy: Record<Lang, LegalSection[]> = {
         `Your data is not shared with third parties, except where legally required. For the website and email to work, the following providers act as processors, under the corresponding agreement required by art. 28 GDPR:`,
       ],
       list: [
-        `<strong>Web hosting:</strong> Google Cloud Platform (Google Cloud EMEA Limited / Google LLC). The site runs on Google Cloud Run in the <strong>europe-southwest1 (Madrid, Spain)</strong> region, within the European Economic Area.`,
+        `<strong>Web hosting:</strong> Google Cloud Platform (Google Cloud EMEA Limited / Google LLC). The site runs on Google Cloud Run in the <strong>europe-west1 (Belgium)</strong> region, within the European Economic Area.`,
         `<strong>Sending the form's email:</strong> Resend. Messages are sent from servers located in the European Union (<code>eu-west-1</code> region). Should the provider process data outside the European Economic Area, the transfer would be covered by the safeguards provided for in the GDPR.`,
         `<strong>Receiving email:</strong> Forward Email, which forwards messages sent to the contact address to the controller's personal mailbox. Should the provider process data outside the European Economic Area, the transfer would be covered by the safeguards provided for in the GDPR.`,
       ],
