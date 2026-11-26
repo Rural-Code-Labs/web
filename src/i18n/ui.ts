@@ -185,6 +185,10 @@ export const ui = {
       "Responsable: Rafael García Álvarez, titular de Rural Code Labs. Finalidad: responder a tu consulta. Legitimación: tu consentimiento. Destinatarios: no se ceden datos a terceros salvo obligación legal. Derechos: acceso, rectificación, supresión y otros, escribiendo a",
     "contact.form.basicInfoMore": "Más información en la",
 
+    // Página "Próximamente" (modo COMING_SOON)
+    "soon.title": "Próximamente",
+    "soon.text": "Estamos preparando la web.",
+
     // Páginas legales (comunes)
     // legal.notice.* queda a la espera: la página de Aviso legal se publicará cuando
     // el alta de la actividad sea efectiva (ver src/data/legal.ts).
@@ -362,6 +366,10 @@ export const ui = {
     "contact.form.basicInfo":
       "Controller: Rafael García Álvarez, owner of Rural Code Labs. Purpose: to reply to your enquiry. Legal basis: your consent. Recipients: data is not shared with third parties except where legally required. Rights: access, rectification, erasure and others, by writing to",
     "contact.form.basicInfoMore": "More information in the",
+
+    // "Coming soon" page (COMING_SOON mode)
+    "soon.title": "Coming soon",
+    "soon.text": "The site is on its way.",
 
     // Legal pages (shared)
     // legal.notice.* is on hold until the activity is formally registered.

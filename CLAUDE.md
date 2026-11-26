@@ -2,7 +2,7 @@
 
 > Documento vivo del proyecto. Aquí se va guardando todo lo que se decide sobre la web
 > de Rural Code Labs: objetivos, decisiones, arquitectura, contenido y tareas pendientes.
-> Última actualización: 2026-11-21
+> Última actualización: 2026-11-26
 
 ---
 
@@ -304,6 +304,24 @@ La web cumple LSSI-CE, RGPD/LOPDGDD y normativa de cookies:
 `src/data/site.ts` (resto del domicilio) y `src/data/legal.ts` (fecha de publicación,
 mecanismo de transferencia internacional de Resend y país de Forward Email).
 
+## 7 ter. Modo "próximamente"
+
+La web publicada muestra de momento solo una **página de espera** (logo, nombre y
+"Próximamente", sobre fondo blanco). El resto del sitio está intacto, solo oculto.
+
+- Se activa con la variable de entorno **`COMING_SOON=true`** en Cloud Run.
+- `src/middleware.ts` reescribe cualquier ruta a `src/pages/proximamente.astro`,
+  sin cambiar la URL. Los recursos estáticos (`/_astro/...`, imágenes) se excluyen.
+- La página lleva `noindex` para que los buscadores no la indexen.
+
+**Para publicar la web completa:**
+
+```
+gcloud run services update ruralcodelabs-web \
+  --region europe-west1 --project rural-code-labs \
+  --remove-env-vars COMING_SOON
+```
+
 ## 8. Tareas pendientes
 
 - [x] Confirmar stack (Astro)
@@ -364,3 +382,4 @@ mecanismo de transferencia internacional de Resend y país de Forward Email).
 | 2026-11-21 | Se retira **Ommadawn** del portfolio (de momento) y se añaden **capturas** de osinvitan.com y sorginameiga.com en las tarjetas de Proyectos | Petición del usuario |
 | 2026-11-26 | **Aviso legal retirado temporalmente** y Política de privacidad sin NIF ni domicilio (responsable = nombre + email). Motivo: la actividad no estará dada de alta hasta abril; el RGPD sí exige identificar al responsable por el formulario, pero no el NIF ni el domicilio, que son requisitos de la LSSI | Petición del usuario |
 | 2026-11-26 | **NIF y domicilio fuera del repositorio.** Al ir a publicar en GitHub (repo público) se detectó que los commits locales los incluían; se reescribió la historia antes del push y quedan como `[NIF]`/`[DOMICILIO]`. Deben inyectarse por variable de entorno cuando se publique el Aviso legal | Evitar exponer datos personales en un repositorio público |
+| 2026-11-26 | **Modo "próximamente"**: la web en producción muestra solo logo, nombre y "Próximamente" sobre fondo blanco, mediante `COMING_SOON=true` y un middleware. El sitio completo queda listo para publicarse quitando la variable | Petición del usuario |
