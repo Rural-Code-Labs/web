@@ -27,14 +27,16 @@ export const emailHtml = `<span class="rcl-email" data-user="${emailParts.user}"
    Titular del sitio (datos identificativos — art. 10 LSSI y RGPD).
    Rural Code Labs es el NOMBRE COMERCIAL de un desarrollador independiente
    (persona física). No es una sociedad mercantil.
-   Los datos [ENTRE CORCHETES] están pendientes de completar.
+
+   ATENCIÓN: este repositorio es PÚBLICO. El NIF y el domicilio NO deben
+   guardarse aquí: se dejan como [PLACEHOLDER] y solo se rellenan al publicar el
+   Aviso legal (abril), preferiblemente inyectándolos por variable de entorno.
 --------------------------------------------------------------------------- */
 export const owner = {
   legalName: "Rafael García Álvarez",
   tradeName: "Rural Code Labs",
   nif: "[NIF]",
   street: "[DOMICILIO]",
-  // Pendiente: completar el resto del domicilio antes de publicar.
   locality: "[CÓDIGO POSTAL] [LOCALIDAD] ([PROVINCIA])",
   country: "España",
 } as const;

@@ -274,10 +274,13 @@ La web cumple LSSI-CE, RGPD/LOPDGDD y normativa de cookies:
   escrito en `legal.ts` (`getLegalNotice`) y las claves `legal.notice.*` en `ui.ts`.
   **Para republicarlo:** recrear `src/pages/aviso-legal.astro`, volver a añadir su entrada
   en `legalNavItems` (`site.ts`) y completar el domicilio `[ENTRE CORCHETES]`.
-- **Titular** (datos reales, en `site.ts` → `owner`): Rafael García Álvarez, nombre
-  comercial "Rural Code Labs", NIF `[NIF]`, domicilio [DOMICILIO].
-  De estos datos, en la web publicada **solo aparece el nombre** (como responsable del
-  tratamiento en la Política de privacidad); el NIF y el domicilio no se muestran.
+- **Titular:** Rafael García Álvarez, nombre comercial "Rural Code Labs". En la web
+  publicada **solo aparece el nombre** (como responsable del tratamiento en la Política
+  de privacidad).
+- **El NIF y el domicilio NO están en el repositorio**, que es público
+  (github.com/Rural-Code-Labs/web). En `site.ts` → `owner` figuran como `[NIF]` y
+  `[DOMICILIO]`. Al publicar el Aviso legal habrá que inyectarlos por variable de entorno
+  en Cloud Run, nunca commitearlos.
 - **Formulario de contacto:** solo pide nombre, email y mensaje. Incluye la **información
   básica de protección de datos** (primera capa) junto al botón y una **casilla no
   premarcada y obligatoria** de la Política de privacidad. El consentimiento se valida
@@ -360,3 +363,4 @@ mecanismo de transferencia internacional de Resend y país de Forward Email).
 | 2026-11-21 | **Tono neutro de marca** en todos los textos (se retira la primera persona del singular) para que no haya que reescribirlos si en el futuro se incorpora alguien más; se mantiene explícito en *Acerca de* y en las páginas legales que el titular es una persona física | Petición del usuario |
 | 2026-11-21 | Se retira **Ommadawn** del portfolio (de momento) y se añaden **capturas** de osinvitan.com y sorginameiga.com en las tarjetas de Proyectos | Petición del usuario |
 | 2026-11-26 | **Aviso legal retirado temporalmente** y Política de privacidad sin NIF ni domicilio (responsable = nombre + email). Motivo: la actividad no estará dada de alta hasta abril; el RGPD sí exige identificar al responsable por el formulario, pero no el NIF ni el domicilio, que son requisitos de la LSSI | Petición del usuario |
+| 2026-11-26 | **NIF y domicilio fuera del repositorio.** Al ir a publicar en GitHub (repo público) se detectó que los commits locales los incluían; se reescribió la historia antes del push y quedan como `[NIF]`/`[DOMICILIO]`. Deben inyectarse por variable de entorno cuando se publique el Aviso legal | Evitar exponer datos personales en un repositorio público |
